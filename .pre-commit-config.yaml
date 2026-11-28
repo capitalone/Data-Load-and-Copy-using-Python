@@ -15,7 +15,7 @@ repos:
       - id: mypy
         exclude: ^(docs|tests)\/
         language_version: python3.11
-        args: [--namespace-packages, --explicit-package-bases, --ignore-missing-imports, --non-interactive, --install-types]
+        args: [--non-interactive, --install-types]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:

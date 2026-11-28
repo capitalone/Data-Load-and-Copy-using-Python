@@ -105,6 +105,11 @@ ban-relative-imports = "all"
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
+[tool.mypy]
+namespace_packages = true
+explicit_package_bases = true
+ignore_missing_imports = true
+
 [edgetest.envs.core]
 python_version = "3.12"
 extras = [
