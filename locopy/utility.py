@@ -229,7 +229,7 @@ def concatenate_files(
         raise LocopyConcatError("Error concateneating files.") from e
 
 
-def read_config_yaml(config_yaml: str | IO[str] | IO[bytes]) -> dict[str, Any]:
+def read_config_yaml(config_yaml: str | IO[str] | IO[bytes]) -> Any:
     """Read a configuration YAML file.
 
     Populate the database connection attributes, and validate required ones.
