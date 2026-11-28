@@ -25,7 +25,7 @@ jobs:
       - name: Formatting by ruff
         run: ruff format --check
       - name: Type check by mypy
-        run: mypy --non-interactive --install-types locopy
+        run: pre-commit run mypy --all-files
 
   build:
 
