@@ -24,6 +24,8 @@ jobs:
         run: ruff check
       - name: Formatting by ruff
         run: ruff format --check
+      - name: Type check by mypy
+        run: mypy --namespace-packages --explicit-package-bases --ignore-missing-imports --non-interactive --install-types locopy
 
   build:
 
