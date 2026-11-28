@@ -397,7 +397,9 @@ class Redshift(S3, Database):
             use this option. Defaults to ``False`` (no combined file is written).
 
         delim : str, optional
-            Delimiter for unloading and file writing. Defaults to a comma. If None, this option will be ignored
+            Delimiter for unloading and file writing. Defaults to a comma. If None, no
+            ``DELIMITER`` option is passed to ``UNLOAD`` (Redshift defaults to ``|``), and
+            ``|`` is used when writing the header to ``export_path``.
 
         delete_s3_after : bool, optional
             Delete the files from S3 after unloading. Defaults to True.
@@ -445,7 +447,7 @@ class Redshift(S3, Database):
         # download files locally with same name
         local_list = self.download_list_from_s3(s3_download_list, raw_unload_path)
         if export_path:
-            write_file([columns], delim, export_path)  # column
+            write_file([columns], delim or "|", export_path)  # column
             concatenate_files(local_list, export_path)  # data
 
         # delete unloaded files from s3
