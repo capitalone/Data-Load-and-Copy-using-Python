@@ -9,8 +9,8 @@ readme = "README.rst"
 authors = [
   { name="Faisal Dosani", email="faisal.dosani@capitalone.com" },
 ]
-license = "Apache-2.0"
-dependencies = ["boto3<=1.44.7,>=1.9.92", "PyYAML<=6.0.2,>=5.1", "pandas<=3.1.1,>=2.2.0", "numpy<=2.5.5,>=2.0.0", "polars>=0.20.0", "pyarrow>=26.0.1"]
+license = {text = "Apache Software License"}
+dependencies = ["boto3<=1.44.12,>=1.9.92", "PyYAML<=6.0.2,>=5.1", "pandas<=3.1.1,>=2.2.0", "numpy<=2.5.5,>=2.0.0", "polars>=0.20.0", "pyarrow>=26.0.1"]
 
 requires-python = ">=3.11.0"
 classifiers = [
@@ -108,6 +108,11 @@ ban-relative-imports = "all"
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
+
+[tool.mypy]
+namespace_packages = true
+explicit_package_bases = true
+ignore_missing_imports = true
 
 [edgetest.envs.core]
 python_version = "3.12"

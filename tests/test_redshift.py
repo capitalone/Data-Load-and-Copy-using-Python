@@ -823,6 +823,28 @@ def test_unload_and_copy(
         mock_delete_list_from_s3.assert_called_with(["/dummy_file"])
 
         ##
+        # Test 5.5: header uses Redshift's default delimiter when delim is None
+        reset_mocks()
+        mock_get_col_names.return_value = ["dummy_col_name"]
+        mock_download_list_from_s3.return_value = ["s3.file"]
+        mock_generate_unload_path.return_value = "dummy_s3_path"
+        mock_unload_generated_files.return_value = ["/dummy_file"]
+        r.unload_and_copy(
+            query="query",
+            s3_bucket="s3_bucket",
+            s3_folder=None,
+            raw_unload_path=None,
+            export_path="my_output.csv",
+            delim=None,
+            delete_s3_after=False,
+            parallel_off=False,
+        )
+        mock_unload.assert_called_with(
+            query="query", s3path="dummy_s3_path", unload_options=[]
+        )
+        mock_write_file.assert_called_with([["dummy_col_name"]], "|", "my_output.csv")
+
+        ##
         # Test 6: raw_unload_path check
         reset_mocks()
         mock_get_col_names.return_value = ["dummy_col_name"]
