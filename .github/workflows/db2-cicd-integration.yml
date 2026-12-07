@@ -1,7 +1,7 @@
 #This workflow runs locopy Db2 integration tests against real IBM Db2 database using 
 #IBM Db2 community edition. Automatically starts container and runs integration tests.
 
-name: IBM Db2 CI/CD Integration 
+name: IBM Db2 CI/CD Integration  
 
 on:
   push:
