@@ -5,7 +5,7 @@ name: IBM Db2 CI/CD Integration
 
 on:
   push:
-    branches: [develop, main, db2-locpy-integration] 
+    branches: [develop, main] 
   pull_request:
     branches: [develop, main]
   workflow_dispatch:
