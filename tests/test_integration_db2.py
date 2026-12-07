@@ -86,6 +86,7 @@ def test_bad_sql_raises_dberror(db):
     with pytest.raises(DBError):
         db.execute("SELECT * FROM table_that_does_not_exist")
 
+
 @pytest.fixture()
 def scratch_table(db):
     db.execute("CREATE TABLE locopy_txn_test (id INTEGER, name VARCHAR(10))")
@@ -94,8 +95,12 @@ def scratch_table(db):
 
 
 def test_commit_false_then_manual_commit(db, scratch_table):
-    db.execute("INSERT INTO locopy_txn_test VALUES (?, ?)", params=(1, "a"), commit=False)
-    db.execute("INSERT INTO locopy_txn_test VALUES (?, ?)", params=(2, "b"), commit=False)
+    db.execute(
+        "INSERT INTO locopy_txn_test VALUES (?, ?)", params=(1, "a"), commit=False
+    )
+    db.execute(
+        "INSERT INTO locopy_txn_test VALUES (?, ?)", params=(2, "b"), commit=False
+    )
     db.conn.commit()
     db.execute("SELECT id, name FROM locopy_txn_test ORDER BY id")
     assert list(db.to_dict()) == [{"id": 1, "name": "a"}, {"id": 2, "name": "b"}]
