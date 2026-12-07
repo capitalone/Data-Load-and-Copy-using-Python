@@ -86,6 +86,7 @@ def test_bad_sql_raises_dberror(db):
     with pytest.raises(DBError):
         db.execute("SELECT * FROM table_that_does_not_exist")
 
+@pytest.fixture()
 def scratch_table(db):
     db.execute("CREATE TABLE locopy_txn_test (id INTEGER, name VARCHAR(10))")
     yield "locopy_txn_test"
