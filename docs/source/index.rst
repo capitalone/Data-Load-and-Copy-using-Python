@@ -12,6 +12,7 @@
    Basic Examples <examples>
    Common Recipes <recipes>
    Snowflake <snowflake>
+   IBM Db2 <db2>
    SQL Injection <sql_injection>
    Developer Instructions <developer>
 
